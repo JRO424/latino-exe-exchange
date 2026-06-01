@@ -13,6 +13,7 @@
   --shadow: 0 28px 90px rgba(16, 24, 32, 0.18);
   --radius: 8px;
   --container: 1180px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 * {
@@ -79,7 +80,7 @@ a {
   gap: 24px;
   padding: 18px clamp(18px, 4vw, 52px);
   color: var(--white);
-  transition: background 220ms ease, border-color 220ms ease, color 220ms ease;
+  transition: background 220ms var(--ease), border-color 220ms var(--ease), color 220ms var(--ease);
 }
 
 .site-header.is-scrolled,
@@ -115,7 +116,7 @@ a {
   text-decoration: none;
   font-weight: 700;
   color: rgba(255, 255, 255, 0.82);
-  transition: background 180ms ease, color 180ms ease;
+  transition: background 180ms var(--ease), color 180ms var(--ease);
 }
 
 .primary-nav a:hover {
@@ -136,7 +137,7 @@ a {
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease, color 180ms ease;
+  transition: transform 180ms var(--ease), background 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease);
 }
 
 .nav-cta {
@@ -217,7 +218,9 @@ a {
 }
 
 .hero-shade {
-  background: rgba(16, 24, 32, 0.6);
+  background:
+    linear-gradient(90deg, rgba(16, 24, 32, 0.9) 0%, rgba(16, 24, 32, 0.72) 42%, rgba(16, 24, 32, 0.34) 100%),
+    linear-gradient(0deg, rgba(16, 24, 32, 0.78) 0%, rgba(16, 24, 32, 0.1) 48%, rgba(16, 24, 32, 0.44) 100%);
 }
 
 .hero-content {
@@ -252,8 +255,8 @@ h3 {
 }
 
 h1 {
-  max-width: 760px;
-  font-size: clamp(3.4rem, 7vw, 6.8rem);
+  max-width: 780px;
+  font-size: clamp(4rem, 7.8vw, 8rem);
 }
 
 h2 {
@@ -265,7 +268,7 @@ h3 {
 }
 
 .hero-copy {
-  max-width: 660px;
+  max-width: 720px;
   margin: 26px 0 0;
   color: rgba(255, 255, 255, 0.82);
   font-size: clamp(1.08rem, 2vw, 1.35rem);
@@ -296,7 +299,8 @@ h3 {
 .hero-proof div {
   min-height: 104px;
   padding: 18px;
-  background: rgba(16, 24, 32, 0.46);
+  background: rgba(16, 24, 32, 0.58);
+  backdrop-filter: blur(10px);
 }
 
 .hero-proof strong {
@@ -342,6 +346,11 @@ section:not(.hero) {
   font-size: 1.15rem;
 }
 
+.answer-grid p {
+  border-left: 4px solid var(--gold);
+  padding-left: 22px;
+}
+
 .split-section {
   align-items: center;
 }
@@ -357,6 +366,12 @@ section:not(.hero) {
   background: var(--white);
   padding: 24px;
   box-shadow: 0 18px 60px rgba(16, 24, 32, 0.08);
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease);
+}
+
+.signal:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 70px rgba(16, 24, 32, 0.13);
 }
 
 .signal.accent {
@@ -414,6 +429,12 @@ section:not(.hero) {
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius);
   background: rgba(255, 255, 255, 0.06);
+  transition: background 220ms var(--ease), transform 220ms var(--ease);
+}
+
+.pillar-grid article:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .pillar-grid svg {
@@ -470,6 +491,12 @@ section:not(.hero) {
   border-radius: var(--radius);
   background: var(--white);
   box-shadow: 0 20px 70px rgba(16, 24, 32, 0.08);
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease);
+}
+
+.leader-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 28px 84px rgba(16, 24, 32, 0.14);
 }
 
 .leader-card img {
@@ -531,6 +558,7 @@ section:not(.hero) {
   border-radius: var(--radius);
   padding: clamp(22px, 4vw, 38px);
   box-shadow: var(--shadow);
+  border-top: 6px solid var(--gold);
 }
 
 .membership-panel h3 {
@@ -601,7 +629,7 @@ section:not(.hero) {
 .js .reveal {
   opacity: 0;
   transform: translateY(22px);
-  transition: opacity 500ms ease, transform 500ms ease;
+  transition: opacity 500ms var(--ease), transform 500ms var(--ease);
 }
 
 .js .reveal.is-visible {
@@ -681,14 +709,18 @@ section:not(.hero) {
   }
 
   .hero {
-    min-height: 860px;
+    min-height: 820px;
     padding-left: 18px;
     padding-right: 18px;
   }
 
   .hero-media img {
-    object-position: 66% center;
+    object-position: 68% center;
     opacity: 0.52;
+  }
+
+  h1 {
+    font-size: clamp(3.6rem, 17vw, 5.1rem);
   }
 
   .hero-proof {
